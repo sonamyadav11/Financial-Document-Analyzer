@@ -1,38 +1,59 @@
-# Financial Document Analyzer - Debug Assignment
+## 🐛 Bugs Found and Fixes
 
-## Project Overview
-A comprehensive financial document analysis system that processes corporate reports, financial statements, and investment documents using AI-powered analysis agents.
+### 1. Dependency Conflicts
+Problem:
+- CrewAI required newer versions of packages (pydantic, onnxruntime, etc.)
+- Fixed by updating requirements.txt to match CrewAI dependencies.
 
-## Getting Started
+Fix:
+- Updated conflicting package versions.
+- Removed incompatible versions.
 
-### Install Required Libraries
-```sh
-pip install -r requirement.txt
-```
+## 📡 API Documentation
 
-### Sample Document
-The system analyzes financial documents like Tesla's Q2 2025 financial update.
+### Base URL
+http://127.0.0.1:8000
 
-**To add Tesla's financial document:**
-1. Download the Tesla Q2 2025 update from: https://www.tesla.com/sites/default/files/downloads/TSLA-Q2-2025-Update.pdf
-2. Save it as `data/sample.pdf` in the project directory
-3. Or upload any financial PDF through the API endpoint
+### Endpoints
 
-**Note:** Current `data/sample.pdf` is a placeholder - replace with actual Tesla financial document for proper testing.
+#### 1. GET /
+Health check
 
-# You're All Not Set!
-🐛 **Debug Mode Activated!** The project has bugs waiting to be squashed - your mission is to fix them and bring it to life.
+Response:
+{
+  "message": "Financial Document Analyzer API is running"
+}
 
-## Debugging Instructions
+#### 2. POST /analyze
 
-1. **Identify the Bug**: Carefully read the code in each file and understand the expected behavior. There is a bug in each line of code. So be careful.
-2. **Fix the Bug**: Implement the necessary changes to fix the bug.
-3. **Test the Fix**: Run the project and verify that the bug is resolved.
-4. **Repeat**: Continue this process until all bugs are fixed.
+Description:
+Upload a financial PDF and get analysis.
 
-## Expected Features
-- Upload financial documents (PDF format)
-- AI-powered financial analysis
-- Investment recommendations
-- Risk assessment
-- Market insights
+Request:
+- file (PDF)
+- query (string)
+
+Response:
+- status
+- analysis
+- file_processed
+
+## ⚙️ Setup Instructions
+
+1. Clone repository
+2. Create virtual environment
+3. Install dependencies:
+   pip install -r requirements.txt
+4. Create .env file and add API key
+5. Run server:
+   uvicorn main:app --reload
+
+   ## ⚙️ Setup Instructions
+
+1. Clone repository
+2. Create virtual environment
+3. Install dependencies:
+   pip install -r requirements.txt
+4. Create .env file and add API key
+5. Run server:
+   uvicorn main:app --reload
