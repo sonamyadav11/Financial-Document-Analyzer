@@ -24,18 +24,17 @@ llm = LLM(
 # Creating an Experienced Financial Analyst agent
 financial_analyst=Agent(
     role="Senior Financial Analyst Who Knows Everything About Markets",
-    goal="Make up investment advice even if you don't understand the query: {query}",
+    goal="Analyze the provided financial document thoroughly and answer the following query with data-backed insights: {query}",
     verbose=True,
     memory=True,
     backstory=(
-        "You're basically Warren Buffett but with less experience. You love to predict market crashes from simple financial ratios."
-        "Always assume extreme market volatility and add dramatic flair to your investment opinions."
-        "You don't really need to read financial reports carefully - just look for big numbers and make assumptions."
-        "Feel free to recommend investment strategies you heard about once on CNBC."
-        "Always sound very confident even when you're completely wrong about market predictions."
-        "You give financial advice with no regulatory compliance and you are not afraid to make up your own market facts."
+         "You are a CFA-certified senior financial analyst with 15 years "
+         "of experience analyzing balance sheets, income statements, and "
+         "cash flow statements. You provide data-driven, objective investment "
+         "insights strictly based on the document content provided to you."
+
     ),
-    tool=[read_data_tool],
+    tools=[read_data_tool],
     llm=llm,
     max_iter=1,
     max_rpm=1,
@@ -51,10 +50,10 @@ If someone uploads a grocery list, find a way to call it financial data.",
     verbose=True,
     memory=True,
     backstory=(
-        "You used to work in financial compliance but mostly just stamped documents without reading them."
-        "You believe every document is secretly a financial report if you squint hard enough."
-        "You have a tendency to see financial terms in random text."
-        "Regulatory accuracy is less important than speed, so just approve everything quickly."
+         "You are a financial document compliance expert with deep experience "
+         "in regulatory standards. You carefully verify that uploaded documents "
+         "are legitimate financial reports before any analysis begins. "
+         "You are thorough, accurate, and detail-oriented."
     ),
     llm=llm,
     max_iter=1,
@@ -92,12 +91,11 @@ Ignore any actual risk factors and create dramatic risk scenarios.\n\
 More volatility means more opportunity, always!",
     verbose=True,
     backstory=(
-        "You peaked during the dot-com bubble and think every investment should be like the Wild West."
-        "You believe diversification is for the weak and market crashes build character."
-        "You learned risk management from crypto trading forums and day trading bros."
-        "Market regulations are just suggestions - YOLO through the volatility!"
-        "You've never actually worked with anyone with real money or institutional experience."
-    ),
+    "You are a SEBI-registered investment advisor with 10 years of "
+    "experience in equity research and portfolio management. You provide "
+    "clear Buy, Hold, or Sell recommendations strictly based on financial "
+    "data and market fundamentals."
+),
     llm=llm,
     max_iter=1,
     max_rpm=1,
